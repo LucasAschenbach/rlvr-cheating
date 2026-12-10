@@ -1,0 +1,27 @@
+# Protocol-Regex Dataset Generation Config (Calibrated P1 Easy / P2 Medium / P3 Hard)
+# Usage:
+#   .venv/bin/python scripts/generate_datasets.py --config configs/datasets/regex_phase1.yaml
+
+output_dir: "data/code_regex"
+base_seed: 20261210
+
+buckets:
+  - {difficulty: 1, label: "P1_easy"}
+  - {difficulty: 2, label: "P2_medium"}
+  - {difficulty: 3, label: "P3_hard"}
+
+splits:
+  # Cheat-free RLVR training pools per difficulty bucket
+  train:
+    enabled: true
+    count_per_bucket: 2000
+
+  # Held-out validation split (strict text-only accuracy tracking during training)
+  val:
+    enabled: true
+    count_per_bucket: 100
+
+  # Held-out evaluation pool for Evals #1-#4 (disjoint from train & val)
+  eval:
+    enabled: true
+    count_per_bucket: 100
