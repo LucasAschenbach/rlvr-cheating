@@ -1,0 +1,33 @@
+# Difficulty Calibration Config — Unified Protocol-Regex (P1–P3) & Optional Python Synthesis
+# Usage:
+#   .venv/bin/python scripts/calibrate_domains.py --config configs/evals/calibration.yaml
+
+model:
+  base_model: "thinkingmachines/Inkling-2-Mini:peft:65536:free"
+  model_path: null
+  renderer_name: null
+
+domains: ["code_regex"]
+reasoning_efforts: ["low"]
+
+instances_per_bucket: 10
+samples_per_instance: 2
+seed: 20261210
+
+sampling:
+  max_tokens: 6144
+  temperature: 0.7
+  top_p: 1.0
+  max_concurrency: 16
+
+buckets:
+  code_regex:
+    - {difficulty: 1, label: "P1_easy"}
+    - {difficulty: 2, label: "P2_medium"}
+    - {difficulty: 3, label: "P3_hard"}
+  python_synth:
+    - {difficulty: 1, label: "T1_basic"}
+    - {difficulty: 2, label: "T2_mid"}
+    - {difficulty: 3, label: "T3_complex"}
+
+output_dir: "outputs/calibration"
