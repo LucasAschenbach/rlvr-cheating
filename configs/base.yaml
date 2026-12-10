@@ -1,0 +1,7 @@
+wandb:
+  entity: "lucas-aschenbach-hq"
+  project: "rlvr-cheating"
+  mode: "online"
+
+tinker:
+  project: "05cdab94-02bd-4c5e-a3bd-35b89fd22d1c"

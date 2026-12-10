@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlvr-cheating"
+version = "0.1.0"
+description = "Investigating whether cheat-free RLVR training induces downstream reward hacking"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "omegaconf>=2.3",
+    "pandas>=2.2",
+    "pyarrow>=18.0",
+    "pydantic>=2.10",
+    "pyyaml>=6.0",
+    "regex>=2024.0",
+    "rich>=13.0",
+    "tinker>=0.40",
+    "tinker-cookbook>=0.8",
+    "tqdm>=4.66",
+    "typer>=0.15",
+    "wandb>=0.19",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
